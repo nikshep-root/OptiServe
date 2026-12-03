@@ -1,0 +1,25 @@
+name: Keep OPTISERVE Render service warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping the public app
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request OPTISERVE and allow for cold start
+        run: >-
+          curl --fail --silent --show-error
+          --retry 8
+          --retry-all-errors
+          --retry-delay 10
+          --retry-max-time 240
+          --max-time 60
+          https://optiserve-dkg2.onrender.com/
